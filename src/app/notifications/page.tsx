@@ -465,7 +465,7 @@ export default function NotificationsPage() {
         {notifications.length > 0 && (
           <div className="mt-8 bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="font-semibold text-gray-900 mb-4">Notification Overview</h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center p-3 bg-gray-50 rounded-lg">
                 <div className="text-lg font-bold text-esprit-red">{unreadCount}</div>
                 <div className="text-xs text-gray-600">Unread</div>
@@ -478,9 +478,9 @@ export default function NotificationsPage() {
               </div>
               <div className="text-center p-3 bg-gray-50 rounded-lg">
                 <div className="text-lg font-bold text-esprit-red">
-                  {notifications.filter(n => n.type === 'like_on_post').length}
+                  {notifications.filter(n => n.type === 'like_on_post' || n.type === 'like_on_comment').length}
                 </div>
-                <div className="text-xs text-gray-600">Post Likes</div>
+                <div className="text-xs text-gray-600">Total Likes</div>
               </div>
               <div className="text-center p-3 bg-gray-50 rounded-lg">
                 <div className="text-lg font-bold text-esprit-red">
@@ -488,11 +488,31 @@ export default function NotificationsPage() {
                 </div>
                 <div className="text-xs text-gray-600">Comments</div>
               </div>
+            </div>
+            
+            {/* Additional Stats Row */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
               <div className="text-center p-3 bg-gray-50 rounded-lg">
                 <div className="text-lg font-bold text-esprit-red">
-                  {notifications.filter(n => n.type === 'like_on_comment').length}
+                  {notifications.filter(n => n.type === 'new_message').length}
                 </div>
-                <div className="text-xs text-gray-600">Comment Likes</div>
+                <div className="text-xs text-gray-600">Messages</div>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <div className="text-lg font-bold text-esprit-red">
+                  {notifications.filter(n => n.type === 'friend_accepted').length}
+                </div>
+                <div className="text-xs text-gray-600">Friends Added</div>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <div className="text-lg font-bold text-esprit-red">
+                  {notifications.filter(n => n.is_read).length}
+                </div>
+                <div className="text-xs text-gray-600">Read</div>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <div className="text-lg font-bold text-esprit-red">{notifications.length}</div>
+                <div className="text-xs text-gray-600">Total</div>
               </div>
             </div>
           </div>

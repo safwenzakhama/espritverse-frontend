@@ -49,9 +49,18 @@ export default function CreatePost({ section, onPostCreated, targetUserId }: Cre
 
   // Check if user can create posts in this section
   const canCreatePost = () => {
-    if (!user) return false;
+    if (!user) {
+      console.log('CreatePost: No user found');
+      return false;
+    }
     
     const userRole = user.role;
+    console.log('CreatePost: User role check', {
+      section,
+      userRole,
+      username: user.username,
+      canPostCommittee: userRole === 'committee_admin' || userRole === 'admin'
+    });
     
     switch (section) {
       case 'committee':
@@ -181,7 +190,15 @@ export default function CreatePost({ section, onPostCreated, targetUserId }: Cre
     }));
   };
 
-  if (!canCreatePost()) {
+  const canCreate = canCreatePost();
+  console.log('CreatePost: Render check', {
+    section,
+    canCreate,
+    user: user ? { username: user.username, role: user.role } : null
+  });
+
+  if (!canCreate) {
+    console.log('CreatePost: Not rendering - user cannot create posts in this section');
     return null; // Don't show create post button if user can't create posts
   }
 

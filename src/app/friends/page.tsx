@@ -106,76 +106,73 @@ export default function FriendsPage() {
 
         {/* Loading State */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="space-y-4">
             {[...Array(6)].map((_, i) => (
               <div key={i} className="bg-white rounded-xl border border-gray-200 p-6 animate-pulse">
-                <div className="flex items-center space-x-4 mb-4">
+                <div className="flex items-center space-x-4">
                   <div className="h-12 w-12 bg-gray-200 rounded-full"></div>
                   <div className="flex-1">
                     <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
                     <div className="h-3 bg-gray-200 rounded w-16"></div>
                   </div>
+                  <div className="h-8 bg-gray-200 rounded w-20"></div>
                 </div>
-                <div className="h-8 bg-gray-200 rounded"></div>
               </div>
             ))}
           </div>
         ) : filteredFriends.length > 0 ? (
-          /* Friends Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          /* Friends List */
+          <div className="space-y-4">
             {filteredFriends.map((friend) => (
-              <div key={friend.id} className="bg-white rounded-xl border border-gray-200 p-8 hover:shadow-md transition-shadow min-h-[200px] w-full md:w-[350px]">
-                <div className="flex items-center space-x-4 mb-6">
-                  <img
-                    src={friend.avatar_url || '/default-avatar.svg'}
-                    alt={friend.display_name || friend.username}
-                    className="h-16 w-16 rounded-full border-2 border-gray-200"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-gray-900 truncate text-lg">
-                      {friend.display_name || friend.username}
-                    </h3>
-                    <p className="text-sm text-gray-500">@{friend.username}</p>
-                    <p className="text-xs text-gray-400 capitalize">{friend.role}</p>
+              <div key={friend.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <img
+                      src={friend.avatar_url || '/default-avatar.svg'}
+                      alt={friend.display_name || friend.username}
+                      className="h-12 w-12 rounded-full border-2 border-gray-200"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-gray-900 text-lg">
+                        {friend.display_name || friend.username}
+                      </h3>
+                      <p className="text-sm text-gray-500">@{friend.username}</p>
+                      <p className="text-xs text-gray-400 capitalize">{friend.role}</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="space-y-3">
-                  {/* Primary Actions Row */}
-                  <div className="flex space-x-2">
+                  
+                  <div className="flex items-center space-x-2">
                     <Link
                       href={`/profile/${friend.username}`}
-                      className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-center"
+                      className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
                     >
                       View Profile
                     </Link>
                     <button
                       onClick={() => handleSendMessage(friend.id)}
-                      className="flex-1 bg-blue-50 hover:bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center space-x-1"
+                      className="bg-blue-50 hover:bg-blue-100 text-blue-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center space-x-1"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Message</span>
                     </button>
+                    <button
+                      onClick={() => handleUnfriend(friend.id, friend.display_name || friend.username)}
+                      disabled={unfriending.has(friend.id)}
+                      className="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1"
+                    >
+                      {unfriending.has(friend.id) ? (
+                        <>
+                          <div className="h-4 w-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                          <span>Unfriending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <UserMinus className="h-4 w-4" />
+                          <span>Unfriend</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  
-                  {/* Unfriend Button */}
-                  <button
-                    onClick={() => handleUnfriend(friend.id, friend.display_name || friend.username)}
-                    disabled={unfriending.has(friend.id)}
-                    className="w-full bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                  >
-                    {unfriending.has(friend.id) ? (
-                      <>
-                        <div className="h-4 w-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                        <span>Unfriending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <UserMinus className="h-4 w-4" />
-                        <span>Unfriend</span>
-                      </>
-                    )}
-                  </button>
                 </div>
               </div>
             ))}
